@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudySlot — Session planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">S</span><div>StudySlot<small>WORKSHOP PLANNER</small></div></div>
+    <span class="local"><i></i> Local workspace</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">PLANNING WORKSPACE</div><h1>Session planner</h1>
+      <p>Arrange workshops around room capacity, speaker availability and prerequisites.</p></div>
+      <button id="generate" class="primary">✦ Generate schedule</button>
+    </section>
+    <section class="stats" id="stats" aria-label="Schedule summary"></section>
+    <section class="panel">
+      <div class="panelhead"><div><div class="eyebrow">TIMETABLE</div><h2>Room schedule</h2></div>
+        <div class="actions"><button id="settings">Resources</button><button id="add">+ Add session</button></div></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div class="gridwrap"><div id="grid" class="grid"></div></div>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><div><div class="eyebrow">SESSION LIBRARY</div><h2>All sessions</h2></div>
+        <div class="actions"><button id="csv">Export CSV</button><button id="backup">Save project</button><button id="load">Open project</button></div></div>
+      <div id="library" class="library"></div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </section>
+    <footer>StudySlot · Data stays in this browser. Save a project file to keep a portable copy.</footer>
+  </main>
+  <dialog id="editor"><form id="sessionForm">
+    <div class="dialoghead"><h2 id="editorTitle">Edit session</h2><button type="button" data-close="editor" aria-label="Close">×</button></div>
+    <label>Session name<input id="sName" required maxlength="70"></label>
+    <label>Speaker<select id="sSpeaker"></select></label>
+    <label>Expected attendance<input id="sCount" type="number" min="1" max="100000" required></label>
+    <label>Preferred time<select id="sTime"></select></label>
+    <label>Prerequisite<select id="sPre"></select></label>
+    <div class="actions end"><button type="button" id="delete" class="danger">Delete</button><button class="primary">Save session</button></div>
+  </form></dialog>
+  <dialog id="resource"><form id="resourceForm">
+    <div class="dialoghead"><h2>Resources</h2><button type="button" data-close="resource" aria-label="Close">×</button></div>
+    <p>Edit room capacities and speaker availability. Times are listed in chronological order.</p>
+    <div id="resourceFields"></div>
+    <div class="actions end"><button class="primary">Save resources</button></div>
+  </form></dialog>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
